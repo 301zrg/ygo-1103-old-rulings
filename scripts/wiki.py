@@ -8,7 +8,7 @@ content itself is UTF-8. Proxies come from the usual HTTPS_PROXY / HTTP_PROXY va
   python wiki.py show     <page> [kw|kw] [age]  Q&A / dated lines of one version (default: last
                                                 version archived before 2011-09-02), filtered
   python wiki.py grep     <page> <kw|kw> [age]  every line of one version containing a keyword
-  python wiki.py first    <page> <phrase>       earliest version containing <phrase> (binary search)
+  python wiki.py first    <page> <phrase>       earliest version containing <phrase> (in archive order)
   python wiki.py url      <page> <age>          the history-version URL to cite (offline)
   python wiki.py list     <page>                the history-list URL (offline)
 
@@ -145,19 +145,13 @@ def main(argv):
     elif cmd == 'first':
         phrase = argv[2]
         ages = [a for a, _ in vs]
-        has = lambda a: any(phrase in l for l in lines(p, a))
-        hits = [a for a in ages[::max(1, len(ages) // 12)] + [ages[-1]] if has(a)]
-        if not hits:
-            sys.exit(f'{name}: phrase not found in sampled versions; try a shorter phrase or `grep`')
-        lo, hi = 0, ages.index(hits[0])
-        while lo < hi:  # earliest version that has the phrase, assuming it stays once added
-            mid = (lo + hi) // 2
-            if has(ages[mid]):
-                hi = mid
-            else:
-                lo = mid + 1
-        a = ages[lo]
-        line = next(l for l in lines(p, a) if phrase in l)
+        # A ruling can disappear from the archive and reappear later.
+        for lo, a in enumerate(ages):
+            line = next((line for line in lines(p, a) if phrase in line), None)
+            if line is not None:
+                break
+        else:
+            sys.exit(f'{name}: phrase not found in surviving versions')
         print(f'{name} first age={a} ({dates[a]})')
         print(f'  {BASE}{p}&age={a}')
         print('  ' + line[:500])
