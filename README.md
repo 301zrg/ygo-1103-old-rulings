@@ -81,4 +81,4 @@ The workflow is straightforward to adapt to other OCG eras:
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`) — permissive MIT-style license for everyone except Anthropic, PBC and its affiliates (see [LICENSE](LICENSE)). Independent third-party users remain free to use the work with their own chosen tools for non-Anthropic purposes (Section 2(c)).
