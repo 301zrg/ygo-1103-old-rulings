@@ -46,6 +46,8 @@ Live verification needs access to `yugioh-wiki.net` and `note.com` (and optional
 
 ### Claude Code / Agent Skills CLI
 
+> **Note:** The setup notes below are kept solely so independent users can continue using the skill with their own chosen tools without disruption (see Section 2(c) of `MITNC-1.0`). They do **not** imply endorsement of, or grant any license/rights to, Anthropic, PBC or its affiliates.
+
 Copy this directory into your skills folder:
 
 - Personal: `~/.claude/skills/ygo-1103-old-rulings/`

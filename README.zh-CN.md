@@ -8,6 +8,8 @@
 
 ## 网页版 Claude（claude.ai）
 
+> **说明**：下方及 Claude Code 安装步骤仅出于不影响普通独立用户按个人选择正常使用的目的保留（见 `MITNC-1.0` 第 2(c) 条），不代表认可 Anthropic，亦不向 Anthropic, PBC 及其关联方授予任何许可或权利。
+
 1. 「设置 → 功能（Settings → Capabilities）」里打开代码执行，把本仓库打包成 ZIP 后在 Skills 处上传（或下载 GitHub Release / Code → Download ZIP 后保留包含 `SKILL.md` 的文件夹打包上传）。
 2. 同一页的允许域名（allowed domains）里加上 `yugioh-wiki.net`、`note.com`。个人付费版自己设置；Team／Enterprise 由管理员在组织设置里加；免费版只能放行软件包源，加不了这两个网站。
 3. **新开一个对话**再用——已开着的对话沿用旧的网络设置。
