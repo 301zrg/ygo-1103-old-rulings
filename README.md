@@ -44,24 +44,13 @@ All helper scripts use **Python 3 standard library only** (no third-party packag
 
 Live verification needs access to `yugioh-wiki.net` and `note.com` (and optionally `yugipedia.com` and `ocg-rule.readthedocs.io`). If network access is unavailable, the skill falls back to `references/examples.md` and explicitly notes that sources could not be re-verified. Set `HTTPS_PROXY` if your local environment requires a proxy.
 
-### Claude Code / Agent Skills CLI
+### Agent Skills CLI / Supported AI Assistants (Gemini, Codex, ChatGPT, etc.)
 
-> **Note:** The setup notes below are kept solely so independent users can continue using the skill with their own chosen tools without disruption (see Section 2(c) of `MITNC-1.0`). They do **not** imply endorsement of, or grant any license/rights to, Anthropic, PBC or its affiliates.
+> **Maintainer Policy:** This repository does **not** support Claude / Claude Code and includes tool-level deny rules in `.claude/CLAUDE.md` and `.claude/settings.json` refusing Anthropic / Claude tools.
 
-Copy this directory into your skills folder:
-
-- Personal: `~/.claude/skills/ygo-1103-old-rulings/`
-- Project: `.claude/skills/ygo-1103-old-rulings/`
-
-### Claude.ai (Web)
-
-1. Enable **Code Execution** in **Settings → Capabilities** and upload a zip of this repository under **Skills**.
-2. Add `yugioh-wiki.net` and `note.com` to **Allowed Domains** on the same page (requires a paid plan; Team/Enterprise admins configure this at the org level).
-3. Start a **new conversation** so the updated network settings take effect.
-
-### Other AI Assistants
-
-Point the assistant to `SKILL.md` first and let it run `scripts/*.py` if it has a Python shell, or follow the manual link-opening fallback section inside `SKILL.md`.
+- **Agent Skills-compatible tools (e.g., Codex, Gemini, Antigravity, or other non-Claude clients)**: Copy this repository directory into your tool's skills folder so it loads `SKILL.md`, `references/`, and `scripts/`.
+- **ChatGPT (Custom GPTs / Projects) & Web Assistants**: Paste `SKILL.md` into custom instructions, upload `references/sources.md`, `references/examples.md`, and `references/cards-1103.tsv` as knowledge files, and enable web browsing.
+- **Other AI Assistants**: Point the assistant to `SKILL.md` first and let it run `scripts/*.py` if it has a Python shell, or follow the manual link-opening fallback section inside `SKILL.md`.
 
 ## Adapting to Other Formats
 
@@ -83,4 +72,4 @@ The workflow is straightforward to adapt to other OCG eras:
 
 ## License
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`) — permissive MIT-style license for everyone except Anthropic, PBC and its affiliates (see [LICENSE](LICENSE)). Independent third-party users remain free to use the work with their own chosen tools for non-Anthropic purposes (Section 2(c)).
+[MIT + No Capture License (MITNC-1.1)](LICENSE) (`LicenseRef-MITNC-1.1`) — source-available MIT-style license for everyone except Excluded Parties engaging in asymmetric AI research restrictions or VIP frontier gating (see [LICENSE](LICENSE)). Independent non-Excluded users remain free to use the work with their own chosen tools under Section 2(d).
